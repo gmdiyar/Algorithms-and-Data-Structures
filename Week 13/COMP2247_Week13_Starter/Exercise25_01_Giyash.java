@@ -28,16 +28,16 @@
 public class Exercise25_01_Giyash {
 
     // ------------------------------------------------------------------------
-    //  BSTWithHeight extends BST, so it already has insert(), search(),
-    //  delete(), the traversals, getSize(), and the protected field  root.
+    // BSTWithHeight extends BST, so it already has insert(), search(),
+    // delete(), the traversals, getSize(), and the protected field root.
     //
-    //  Height means the number of EDGES on the longest path from the root down
-    //  to a leaf:
-    //        empty tree      ->  -1
-    //        one node        ->   0
-    //        root + 1 child  ->   1
-    //  The height of a node is 1 + the larger of its two children's heights,
-    //  and a missing child (null) has height -1.
+    // Height means the number of EDGES on the longest path from the root down
+    // to a leaf:
+    // empty tree -> -1
+    // one node -> 0
+    // root + 1 child -> 1
+    // The height of a node is 1 + the larger of its two children's heights,
+    // and a missing child (null) has height -1.
     // ------------------------------------------------------------------------
     static class BSTWithHeight<E extends Comparable<E>> extends BST<E> {
 
@@ -45,20 +45,17 @@ public class Exercise25_01_Giyash {
          * Returns the height of the whole tree.
          *
          * TODO: call a recursive helper starting at root. For example:
-         *           return height(root);
+         * return height(root);
          */
         public int height() {
-            if (getRoot() == null) {
-                return -1;
-            }
-            return 1 + Math.max(height(getRoot().left), height(getRoot().right));
+            return height(root);
         }
 
         /**
          * Returns the height of the subtree rooted at node.
          *
-         * TODO: base case  - node == null          -> return -1
-         *       recursive  - 1 + Math.max(height(node.left), height(node.right))
+         * TODO: base case - node == null -> return -1
+         * recursive - 1 + Math.max(height(node.left), height(node.right))
          *
          * (TreeNode<E> is BST's node class. It has element, left and right.)
          */
@@ -71,8 +68,8 @@ public class Exercise25_01_Giyash {
     }
 
     // ------------------------------------------------------------------------
-    //  Test driver - already written. It inserts 8 values one at a time and
-    //  prints the height after each insert. Do not change the values.
+    // Test driver - already written. It inserts 8 values one at a time and
+    // prints the height after each insert. Do not change the values.
     // ------------------------------------------------------------------------
     public static void main(String[] args) {
         BSTWithHeight<Integer> tree = new BSTWithHeight<>();
@@ -80,8 +77,8 @@ public class Exercise25_01_Giyash {
         System.out.println("Empty tree height: " + tree.height()
                 + "      (expected -1)");
 
-        int[] values = {50, 30, 70, 20, 40, 60, 80, 10};
-        int[] expected = {0, 1, 1, 2, 2, 2, 2, 3};
+        int[] values = { 50, 30, 70, 20, 40, 60, 80, 10 };
+        int[] expected = { 0, 1, 1, 2, 2, 2, 2, 3 };
 
         for (int i = 0; i < values.length; i++) {
             tree.insert(values[i]);
@@ -99,12 +96,16 @@ public class Exercise25_01_Giyash {
                 + "      (expected 5)");
 
         // TODO (written answer): in a comment below, explain in one or two
-        //       sentences why a tree built from sorted values is so tall.
+        // sentences why a tree built from sorted values is so tall.
 
-        // When an array of sorted elements is inserted (in ascending order for example), each element
-        // inserted is bigger than the previous element. For a tree structure, this would 
-        // mean that each insertion creates a new branch which makes the tree's height equal
-        // to the number of sorted elements being inserted. (minus 1 in this case since a tree
+        // When an array of sorted elements is inserted (in ascending order for
+        // example), each element
+        // inserted is bigger than the previous element. For a tree structure, this
+        // would
+        // mean that each insertion creates a new branch which makes the tree's height
+        // equal
+        // to the number of sorted elements being inserted. (minus 1 in this case since
+        // a tree
         // with a single root node is 0 and not 1.)
     }
 }

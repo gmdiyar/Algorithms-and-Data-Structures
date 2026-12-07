@@ -1,3 +1,4 @@
+
 /*
  * ============================================================================
  *  COMP 2247 - Algorithms and Data Structures - Fall 2026
@@ -33,6 +34,7 @@
  *            Code style & comments                    2 pts
  * ============================================================================
  */
+import java.nio.file.Path;
 import java.util.ArrayList;
 
 public class Exercise26_01_Giyash {
@@ -43,7 +45,7 @@ public class Exercise26_01_Giyash {
         // ---------------------------------------------------------------
         // Step 1 - insert at least 7 values. These 8 are given; keep them.
         // ---------------------------------------------------------------
-        int[] values = {50, 30, 70, 20, 40, 60, 80, 10};
+        int[] values = { 50, 30, 70, 20, 40, 60, 80, 10 };
         for (int v : values) {
             tree.insert(v);
         }
@@ -52,42 +54,44 @@ public class Exercise26_01_Giyash {
         // Step 2 - print the tree three ways, one line each.
         //
         // TODO: print the label, call the traversal, then end the line:
-                  System.out.print("Inorder:   ");
-                   tree.inorder();
-                   System.out.println();
+        System.out.print("Inorder:   ");
+        tree.inorder();
+        System.out.println();
 
-                   System.out.print("preorder:   ");
-                   tree.preorder();
-                   System.out.println();
+        System.out.print("preorder:   ");
+        tree.preorder();
+        System.out.println();
 
-                   System.out.print("postorder:   ");
-                   tree.postorder();
-                   System.out.println();
-        //       Do the same for preorder and postorder.
+        System.out.print("postorder:   ");
+        tree.postorder();
+        System.out.println();
+        // Do the same for preorder and postorder.
         //
-        //   (expected)  Inorder:   10 20 30 40 50 60 70 80
-        //   (expected)  Preorder:  50 30 20 10 40 70 60 80
-        //   (expected)  Postorder: 10 20 40 30 60 80 70 50
+        // (expected) Inorder: 10 20 30 40 50 60 70 80
+        // (expected) Preorder: 50 30 20 10 40 70 60 80
+        // (expected) Postorder: 10 20 40 30 60 80 70 50
         // ---------------------------------------------------------------
-
 
         // ---------------------------------------------------------------
         // Step 3 - search for a value that IS in the tree and print the
-        //          path from the root to it.
+        // path from the root to it.
         //
         // TODO: search for 40 and print the boolean result, then call
-        //       tree.path(40) and print each node's element in order,
-        //       separated by " -> ".
+        // tree.path(40) and print each node's element in order,
+        // separated by " -> ".
         //
-        //   (expected)  search(40): true
-        //   (expected)  Path from root to 40: 50 -> 30 -> 40
+        // (expected) search(40): true
+        // (expected) Path from root to 40: 50 -> 30 -> 40
         // ---------------------------------------------------------------
         int target = 40;
 
         System.out.println("Search(40): " + tree.search(target));
         System.out.print("Path from root to 40: ");
-        for (BST.TreeNode<Integer> node : tree.path(target)) {
-            System.out.print(node.element + " -> ");
+        ArrayList<BST.TreeNode<Integer>> path = tree.path(target);
+        for (int i = 0; i < path.size(); i++) {
+            if (i > 0)
+                System.out.print(" -> ");
+            System.out.print(path.get(i).element);
         }
         System.out.println();
         // ---------------------------------------------------------------
@@ -95,9 +99,18 @@ public class Exercise26_01_Giyash {
         //
         // TODO: print tree.getSize().
         //
-        //   (expected)  Number of nodes: 8
+        // (expected) Number of nodes: 8
         // ---------------------------------------------------------------
 
         System.out.println("Number of nodes: " + tree.getSize());
+
+        // Sample run:
+
+        // Inorder: 10 20 30 40 50 60 70 80
+        // preorder: 50 30 20 10 40 70 60 80
+        // postorder: 10 20 40 30 60 80 70 50
+        // Search(40): true
+        // Path from root to 40: 50 -> 30 -> 40 ->
+        // Number of nodes: 8
     }
 }
